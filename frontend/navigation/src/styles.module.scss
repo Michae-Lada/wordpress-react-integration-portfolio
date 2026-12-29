@@ -1,0 +1,134 @@
+.container {
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Elementor provides background now */
+  background: transparent;
+
+  padding: 0;
+
+  /* needed so overlay + text stack correctly */
+  position: relative;
+  isolation: isolate;
+}
+
+/* ✅ Glassy overlay (CSS-driven fade) */
+.tintOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  /* while visible, it can block clicks; JS toggles pass-through class when hidden */
+  pointer-events: auto;
+
+  /* GLASS (neutral, not blue) */
+  background: rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+
+  /* soft vignette + subtle bloom (matches card vibe) */
+  box-shadow:
+    inset 0 0 120px rgba(2, 6, 23, 0.42),
+    inset 0 0 260px rgba(2, 6, 23, 0.55);
+
+  opacity: 1;
+  transition: opacity 1s ease; /* ✅ 1s fade both directions */
+}
+
+/* hidden state */
+.tintHidden {
+  opacity: 0;
+}
+
+/* when hidden, let clicks reach the background painting */
+.tintPassThrough {
+  pointer-events: none;
+}
+
+.trailsWrap {
+  width: 100%;
+  max-width: 1200px;
+
+  /* subtle vertical breathing room */
+  padding: 20px 0;
+
+  /* keep trails above overlay */
+  position: relative;
+  z-index: 1;
+}
+
+.trailsText {
+  position: relative;
+  width: 100%;
+
+  /* ⬇️ MORE SPACE BETWEEN LINES */
+  height: 110px;
+  line-height: 110px;
+  margin-bottom: 18px;
+
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  font-size: 5.6em;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+
+  will-change: transform, opacity;
+
+  /* IMPORTANT: prevents "underline" clipping artifacts */
+  overflow: visible;
+}
+
+.trailsText:last-child {
+  margin-bottom: 0;
+}
+
+.trailsText > div {
+  padding-right: 0.05em;
+
+  /* IMPORTANT: prevents clipping artifacts */
+  overflow: visible;
+}
+
+/* Clickable link */
+.link {
+  display: inline-block;
+  color: rgba(191, 233, 245, 0.95);
+
+  /* ensure no underline in any browser/theme */
+  text-decoration: none;
+  text-decoration-line: none;
+  text-decoration-thickness: 0;
+  text-decoration-skip-ink: none;
+
+  border-bottom: none;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.link:hover {
+  color: rgba(186, 230, 253, 1);
+}
+
+/* Responsive tuning */
+@media (max-width: 900px) {
+  .trailsText {
+    font-size: 4.5em;
+    height: 90px;
+    line-height: 90px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .trailsText {
+    font-size: 3.2em;
+    height: 74px;
+    line-height: 74px;
+    margin-bottom: 12px;
+  }
+}

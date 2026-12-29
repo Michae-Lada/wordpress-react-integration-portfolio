@@ -1,0 +1,46 @@
+/* Global reset just for the checkout app */
+#my-checkout-app,
+#my-checkout-app * {
+  box-sizing: border-box;
+}
+
+/* Typography + base styles scoped to the app only */
+#my-checkout-app {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    'Segoe UI', sans-serif;
+  color: #f9fafb;
+}
+
+/* Links & buttons inside the app */
+#my-checkout-app a {
+  font-weight: 500;
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+#my-checkout-app a:hover {
+  color: #bfdbfe;
+}
+
+#my-checkout-app button {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.4em;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1d4ed8;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+}
+
+#my-checkout-app button:hover {
+  border-color: #60a5fa;
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+#my-checkout-app button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}

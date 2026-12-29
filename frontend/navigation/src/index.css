@@ -1,0 +1,11 @@
+html,
+body,
+#my-new-options-app {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui;
+}

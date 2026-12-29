@@ -1,0 +1,23 @@
+/* src/index.css – my-cart */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* 👇 allow the page to grow and scroll naturally */
+  height: auto;
+}
+
+#my-cart-root {
+  /* 👇 fill at least the viewport, but can grow taller */
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Optional: global box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

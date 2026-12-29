@@ -1,0 +1,767 @@
+/* Outer wrapper for the whole parallax scene */
+.root {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  margin-left: calc(50% - 50vw); // full-bleed across Astra content
+  overflow: visible;
+}
+
+/* Make the parallax viewport-sized */
+.parallaxRoot {
+  height: 100vh;
+}
+
+/* =========================================
+   BACKGROUND — same as my-nature / thank-you vibe
+   (texture + tint wash + subtle bloom)
+   ========================================= */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  isolation: isolate;
+
+  /* texture image (keep) */
+  background-image: url("/portfolio-assets/replace-with-demo-image.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+
+  /* base */
+  background-color: #020617;
+}
+
+/* deep navy tint wash (THIS is the key) */
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* match thank-you background layer */
+  background: rgba(2, 6, 23, 0.60);
+}
+
+/* subtle highlight bloom + gentle vignette */
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 22% 12%,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0) 55%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0) 40%,
+      rgba(0, 0, 0, 0.10)
+    );
+}
+
+/* "Scroll down" text */
+.scrollText {
+  color: #e5e7eb;
+  font-size: 2rem;
+  font-weight: 500;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Base card styling */
+.card {
+  background: rgba(15, 23, 42, 0.92);
+  padding: 1.5rem 2.5rem;
+  border-radius: 16px;
+  color: #e5e7eb;
+  font-weight: 600;
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(148, 163, 184, 0.2);
+  min-width: 260px;
+}
+
+/* LEFT — Sticky Category Card (dropdown-glass style) */
+.categoryCard {
+  max-width: 320px;
+  min-height: 190px;
+  padding: 1.2rem 1.35rem;
+
+  /* glass like dropdown */
+  background: rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-left: 5vw;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(15, 23, 42, 0.55);
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle top-left sheen highlight */
+.categoryCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 22% 12%,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0) 55%
+  );
+  pointer-events: none;
+}
+
+.categoryTitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.categoryMeta {
+  font-size: 0.9rem;
+  color: rgba(229, 231, 235, 0.72);
+  margin-top: 0.35rem;
+}
+
+/* Optional error line under the count */
+.categoryError {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: rgba(248, 113, 113, 0.95);
+  line-height: 1.35;
+}
+
+/* 🎨 RIGHT — Painting Image Card (match my-nature right card outline + shadow) */
+.imageCard {
+  width: min(50vw, 650px);
+  height: min(74vh, 520px);
+  margin-right: 7vw;
+
+  overflow: hidden; /* IMPORTANT: keeps image clipped to radius */
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px; /* match left sticky */
+  padding: 0;
+  cursor: zoom-in;
+
+  /* ✅ add outline like left sticky */
+  border: 1px solid rgba(148, 163, 184, 0.65);
+
+  /* ✅ add same depth language as left sticky */
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(15, 23, 42, 0.55);
+}
+
+.imageCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* CATEGORY NAV (index) */
+.categoryNav {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.categoryNavList {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  list-style: none;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 999px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(148, 163, 184, 0.35);
+}
+
+.categoryNavListItem {
+  margin: 0;
+}
+
+.categoryNavItem {
+  border: none;
+  outline: none;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.categoryNavItem:hover {
+  background: rgba(148, 163, 184, 0.25);
+  transform: translateY(-1px);
+}
+
+.categoryNavItemActive {
+  background: #e5e7eb;
+  color: #020617;
+}
+
+/* FULLSCREEN MODAL */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalContent {
+  position: relative;
+
+  width: fit-content;
+  height: fit-content;
+
+  max-width: 92vw;
+  max-height: 90vh;
+
+  overflow: visible;
+
+  border-radius: 16px;
+}
+
+.modalImageFrame {
+  position: relative;
+
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(148, 163, 184, 0.4);
+}
+
+.modalImage {
+  display: block;
+
+  max-width: 92vw;
+  max-height: 90vh;
+
+  width: auto;
+  height: auto;
+
+  background: #000;
+}
+
+.modalInfo { z-index: 55; }
+.modalCloseButton { z-index: 60; }
+.addOverlay { z-index: 70; }
+
+/* ✅ Close button — matches dropdown glass + perfectly centered X */
+/* ✅ Close button — perfectly centered X and aligned with dropdown pill */
+.modalCloseButton {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+
+  height: 56px;
+  width: auto !important;      /* ✅ never square */
+  min-width: 76px;             /* ✅ guarantees pill look */
+  padding: 0 18px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+
+  color: #f9fafc;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.55),
+    0 10px 25px rgba(0, 0, 0, 0.65);
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.modalCloseButton:hover {
+  color: #e5e7eb;
+  border-color: rgba(248, 250, 252, 0.65);
+  background: rgba(15, 23, 42, 0.26);
+  transform: translateY(-1px);
+}
+
+.modalCloseX {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  color: #f9fafc;          /* make sure it's visible */
+  transform: translateY(-1px); /* optical centering */
+  pointer-events: none;
+}
+
+/* 🆕 Modal info panel (top-left, transparent/glassy) */
+.modalInfo {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  max-width: 280px;
+  z-index: 55; /* keep above */
+  font-size: 0.85rem;
+
+  /* NEW: make sure it doesn't introduce vertical misalignment */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.modalInfoToggle {
+  width: 100%;
+  height: 56px;                 /* ✅ lock height to match close button */
+  border-radius: 999px;
+
+  padding: 0 18px;              /* ✅ horizontal only (no vertical padding) */
+
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.18) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  color: #f9fafc;
+  display: flex;
+  align-items: center;          /* ✅ true vertical centering */
+  justify-content: space-between;
+
+  cursor: pointer;
+
+  line-height: 1.15;               /* ✅ kill baseline drift */
+  font-size: 1rem;
+
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.modalInfoLabel {
+  position: relative;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  line-height: 1.15;          /* prevents bottom clipping */
+  padding: 0 14px 1px 0;      /* tiny breathing room */
+}
+
+.modalInfoChevron {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.modalInfoToggle:hover {
+  color: #cbd5e1;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+  border-color: rgba(248, 250, 252, 0.65);
+  background: rgba(15, 23, 42, 0.26) !important;
+}
+
+.modalInfoToggle:hover .modalInfoChevron {
+  opacity: 1;
+}
+
+.modalInfoBody {
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  overflow: hidden;
+}
+
+.modalInfoText {
+  margin: 0 0 0.4rem 0;
+  line-height: 1.4;
+  font-size: 0.8rem;
+}
+
+.modalInfoLink {
+  display: inline-block;
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: #93c5fd;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.7);
+}
+
+.modalInfoLink:hover {
+  color: #bfdbfe;
+  border-bottom-color: #bfdbfe;
+}
+
+.modalTrailContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.modalTrailRow {
+  color: #f9fafb;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  will-change: transform, opacity;
+  overflow: hidden;
+}
+
+.modalTrailFooter {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.modalSoldBadge {
+  align-self: flex-start;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, 0.9);
+  color: #111827;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 🆕 Slide-to-cart control */
+.slideGestureWrapper {
+  margin-top: 0.35rem;
+}
+
+.slideGesture {
+  width: 100%;
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  font-size: 0.8rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  border: 1px solid rgba(148, 163, 184, 0.75);
+  color: #e5e7eb;
+
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.55),
+    0 10px 25px rgba(0, 0, 0, 0.55);
+
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.slideGesture:active {
+  cursor: grabbing;
+}
+
+/* ✅ Add-to-cart confirmation overlay (DARKENS ONLY while showing) */
+.addOverlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+
+.addOverlayCheck {
+  width: 86px;
+  height: 86px;
+  border-radius: 999px;
+
+  border: 3px solid rgba(34, 197, 94, 0.95);
+  box-shadow:
+    0 0 22px rgba(34, 197, 94, 0.55),
+    0 0 60px rgba(34, 197, 94, 0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addOverlayCheck svg {
+  width: 44px;
+  height: 44px;
+}
+
+.addOverlayCheck svg path {
+  fill: none;
+  stroke: rgba(34, 197, 94, 0.98);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.addOverlayModal {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+
+  border-radius: 16px;
+}
+
+.addOverlayFullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+
+
+/* =========================================================
+   TAP HINT (PNG) — click to hide
+   ========================================================= */
+.cinemaHint {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(10%);
+  opacity: 0.92;
+
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tapBubble {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+
+  background: rgba(15, 23, 42, 0.22);
+  border: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 18px 45px rgba(0,0,0,0.55),
+    0 0 60px rgba(0,0,0,0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tapBopWrap {
+  animation: tapBop 1.35s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tapPng {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.65));
+  -webkit-filter: drop-shadow(0 10px 18px rgba(0,0,0,0.65));
+
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+@keyframes tapBop {
+  0%   { transform: translateZ(0) translateY(0px) scale(1); }
+  22%  { transform: translateZ(0) translateY(2.5px) scale(0.985); }
+  45%  { transform: translateZ(0) translateY(0px) scale(1); }
+  100% { transform: translateZ(0) translateY(0px) scale(1); }
+}
+
+/* =========================================================
+   MOBILE STACK — match my-nature / aficionados
+   ========================================================= */
+/* =========================================================
+   MOBILE STACK
+   ========================================================= */
+@media (max-width: 600px) {
+  :root { --mobileStickyTop: 0px; }
+
+  .categoryCard {
+    position: sticky;
+    top: var(--mobileStickyTop);
+    z-index: 30;
+
+    width: min(92vw, 520px);
+    max-width: none;
+    margin: 10px auto 12px auto;
+
+    min-height: auto;
+    padding: 0.85rem 1rem;
+    gap: 0.4rem;
+
+    max-height: 42vh;
+    overflow: hidden;
+  }
+
+  .categoryTitle { font-size: 1.25rem; }
+  .categoryMeta  { font-size: 0.82rem; }
+
+  .imageCard {
+    width: min(94vw, 720px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 18px auto;
+  }
+
+  .imageCard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* smaller hint on mobile */
+  .tapBubble {
+    width: 72px;
+    height: 72px;
+  }
+
+  .tapPng {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cinemaHint {
+    transform: translateY(6%);
+  }
+}
+
+@media (max-width: 600px) {
+  .categoryCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .categoryTitle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .categoryMeta {
+    margin-top: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .categoryCard {
+    align-self: flex-start;
+  }
+
+  .parallaxRoot,
+  .parallaxRoot > div {
+    align-items: flex-start !important;
+  }
+}
+
+

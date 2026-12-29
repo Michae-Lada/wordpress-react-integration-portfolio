@@ -1,0 +1,655 @@
+/* styles.module.scss */
+/* =========================
+   MY-CHECKOUT (CLEAN)
+   ========================= */
+
+/* Full-bleed + background layer like Nature */
+.root {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: visible;
+}
+
+/* Fullscreen IMAGE background behind everything (same as Nature) */
+.background {
+  position: fixed;
+  inset: 0;
+
+  background-image: url("/portfolio-assets/replace-with-demo-image.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+
+  background-color: #020617;
+  z-index: -1;
+}
+
+/* Optional shell */
+.checkoutShell {
+  width: 100%;
+}
+
+/* ===== Layout shell ===== */
+.checkoutRoot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  padding-bottom: 4rem;
+  background: transparent;
+  box-sizing: border-box;
+  overflow-y: visible;
+
+  /* ✅ single source of truth for field sizing + look */
+  --field-h: 54px;
+  --field-pad-x: 16px;
+  --field-radius: 10px;
+
+  --field-bg: rgba(2, 6, 23, 0.32);
+  --field-border: rgba(226, 232, 240, 0.42);
+  --field-border-focus: rgba(226, 232, 240, 0.70);
+  --field-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.70),
+    0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* ✅ MAIN BOX — glass */
+.checkoutInner {
+  width: 100%;
+  max-width: 1100px;
+
+  background: rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: #e5e7eb;
+  border-radius: 18px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(15, 23, 42, 0.55);
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 2.5rem 2.25rem 2.5rem;
+  margin: 5rem auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  box-sizing: border-box;
+}
+
+/* subtle top-left sheen highlight */
+.checkoutInner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 22% 12%,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0) 55%
+  );
+  pointer-events: none;
+}
+
+/* ===== Header + total ===== */
+.checkoutHeader {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  padding-bottom: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.checkoutTitle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.checkoutSubtitle {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: rgba(229, 231, 235, 0.72);
+}
+
+.checkoutTotalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.25rem;
+}
+
+.checkoutTotalLabel {
+  font-size: 0.9rem;
+  color: rgba(229, 231, 235, 0.72);
+}
+
+.checkoutTotalValue {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f9fafb;
+  letter-spacing: -0.03em;
+}
+
+/* ===== Body layout: summary left, form right ===== */
+.checkoutBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* ✅ SECTION HEADERS (NO PLATE) */
+.columnTitle {
+  margin: 0 0 21px 0;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 39px;
+
+  letter-spacing: 3.6px;
+  text-transform: uppercase;
+
+  color: rgb(30, 41, 59);
+
+  /* hard-kill any “plate” look */
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+
+
+/* LEFT – summary column */
+.summaryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.summaryList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.summaryItem {
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(15, 23, 42, 0.45);
+}
+
+/* RIGHT – form column */
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checkoutForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* form rows are grid-based */
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* =========================
+   Address + Unit split (3/4 + 1/4)
+   ========================= */
+.addressRow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.addressMain {
+  width: 100%;
+}
+
+.addressUnit {
+  width: 100%;
+}
+
+/* Mobile stack (Address then Unit) */
+@media (max-width: 700px) {
+  .addressRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Alignment: label stack (label + control)
+   ========================================================= */
+.formRow > label,
+.addressRow > label,
+.dropdownField {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 8px !important;
+}
+
+/* label typography */
+.formRow label,
+.dropdownLabelRow {
+  font-size: 0.8rem;
+  color: rgba(229, 231, 235, 0.85);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+/* field sizing helpers */
+.fullField {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+
+.wideField {
+  justify-self: stretch;
+  width: 100%;
+}
+
+.shortField {
+  justify-self: start;
+  width: 100%;
+  max-width: 280px;
+}
+
+@media (max-width: 700px) {
+  .shortField {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+/* Animated text (useTrail) */
+.itemTrailBlock {
+  width: 100%;
+}
+
+.trailsText {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  line-height: 26px;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  will-change: transform, opacity;
+  overflow: hidden;
+}
+
+.trailsText > div {
+  overflow: hidden;
+}
+
+/* Footer / slide pill */
+.checkoutFooter {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  justify-content: center;
+}
+
+.slideGestureWrapper {
+  width: 100%;
+  max-width: 380px;
+}
+
+.slideGesture {
+  width: 100%;
+  border-radius: 999px;
+  padding: 0.7rem 1.3rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  border: 1px solid rgba(148, 163, 184, 0.75);
+  color: #e5e7eb;
+
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.55),
+    0 10px 25px rgba(0, 0, 0, 0.55);
+
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  will-change: transform, background;
+}
+
+.slideGesture:active {
+  cursor: grabbing;
+}
+
+.fieldError {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #f87171;
+}
+
+.fieldHint {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .checkoutInner {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+
+  .checkoutBody {
+    grid-template-columns: 1fr;
+  }
+
+  .shortField {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 700px) {
+  .checkoutRoot {
+    padding: 2.5rem 0.5rem 4rem;
+  }
+
+  .checkoutInner {
+    padding: 1.5rem 1.25rem 2rem;
+    margin: 3rem auto;
+  }
+
+  .slideGestureWrapper {
+    max-width: 100%;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   UNIFIED FIELD STYLES (inputs + selects + dropdownButton)
+   ========================================= */
+.checkoutRoot input,
+.checkoutRoot select,
+.checkoutRoot textarea,
+.checkoutRoot .dropdownButton {
+  height: var(--field-h) !important;
+  border-radius: var(--field-radius) !important;
+
+  background: var(--field-bg) !important;
+  color: #f9fafb !important;
+
+  border: 1px solid var(--field-border) !important;
+  box-shadow: var(--field-shadow) !important;
+
+  font-size: 0.95rem !important;
+  line-height: 1 !important;
+
+  box-sizing: border-box !important;
+  outline: none !important;
+
+  -webkit-appearance: none !important;
+  appearance: none !important;
+
+  margin: 0 !important;
+}
+
+.checkoutRoot input,
+.checkoutRoot select,
+.checkoutRoot textarea {
+  padding: 0 var(--field-pad-x) !important;
+}
+
+/* Focus */
+.checkoutRoot input:focus,
+.checkoutRoot select:focus,
+.checkoutRoot textarea:focus,
+.checkoutRoot .dropdownButton:focus {
+  border-color: var(--field-border-focus) !important;
+  box-shadow:
+    0 0 0 1px rgba(248, 250, 252, 0.70),
+    0 0 18px rgba(255, 255, 255, 0.16),
+    0 14px 34px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Custom dropdown button layout */
+.checkoutRoot .dropdownButton {
+  padding: 0 var(--field-pad-x) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dropdownValue {
+  min-height: 1.1em;
+  color: #f9fafb;
+}
+
+.dropdownChevron {
+  opacity: 0.75;
+  font-size: 0.85rem;
+  transition: transform 0.18s ease;
+}
+
+/* Dropdown panel (glass) */
+.dropdownPanel {
+  overflow: hidden;
+  margin-top: 8px;
+  border-radius: 14px;
+
+  background: rgba(15, 23, 42, 0.22) !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(15, 23, 42, 0.45);
+
+  overscroll-behavior: none;
+}
+
+.dropdownPanelInner {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  background: rgba(15, 23, 42, 0.22);
+  border-radius: 12px;
+
+  max-height: 260px;
+  overflow-y: auto;
+
+  -webkit-overflow-scrolling: auto;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+.dropdownPanelInner::-webkit-scrollbar {
+  width: 6px;
+}
+.dropdownPanelInner::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dropdownPanelInner::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
+.checkoutRoot .dropdownPanel .dropdownOption,
+.checkoutRoot .dropdownPanel button.dropdownOption {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+
+  width: 100% !important;
+  text-align: left !important;
+  padding: 12px 14px !important;
+
+  border-radius: var(--field-radius) !important;
+
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(226, 232, 240, 0.22) !important;
+  color: rgba(249, 250, 251, 0.95) !important;
+
+  background-image: none !important;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+
+  outline: none !important;
+}
+
+.checkoutRoot .dropdownPanel .dropdownOption:hover,
+.checkoutRoot .dropdownPanel button.dropdownOption:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(226, 232, 240, 0.30) !important;
+}
+
+.checkoutRoot .dropdownPanel .dropdownOption:focus,
+.checkoutRoot .dropdownPanel .dropdownOption:focus-visible,
+.checkoutRoot .dropdownPanel button.dropdownOption:focus,
+.checkoutRoot .dropdownPanel button.dropdownOption:focus-visible {
+  border-color: rgba(248, 250, 252, 0.55) !important;
+  box-shadow:
+    0 0 0 1px rgba(248, 250, 252, 0.45),
+    0 10px 26px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Square card wrapper */
+.squareCardWrapper {
+  border-radius: var(--field-radius);
+  overflow: hidden;
+
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  box-shadow: var(--field-shadow);
+
+  min-height: calc(var(--field-h) + 28px);
+  box-sizing: border-box;
+
+  position: relative;
+}
+
+.cardField {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cardField iframe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+
+  width: 100% !important;
+  height: var(--field-h) !important;
+
+  display: block !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* Square error/message text padding inside the card wrapper */
+.cardField :global(.message-text),
+.cardField :global(.sq-message),
+.cardField :global(.sq-error-message) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+
+  padding-left: 18px;
+  padding-right: 20px;
+
+  font-size: 0.9rem;
+  line-height: 1.1;
+}
+
+/* Remove wallet styles (if wallet JSX is used later, remove these) */
+.walletLabel,
+.walletFieldWrapper,
+.walletButtonContainer,
+.walletDivider {
+  display: none !important;
+}
+
+/* Mobile: remove Square outer white outline */
+@media (max-width: 700px) {
+  .squareCardWrapper {
+    border: none !important;
+  }
+}
+
+
+/* Make user-typed text bold for main fields */
+.checkoutRoot input[type="text"],
+.checkoutRoot input[type="email"],
+.checkoutRoot input[type="tel"],
+.checkoutRoot input[name="first_name"],
+.checkoutRoot input[name="last_name"],
+.checkoutRoot input[name="email"],
+.checkoutRoot input[name="phone"],
+.checkoutRoot input[name="address_1"],
+.checkoutRoot input[name="address_unit"],
+.checkoutRoot input[name="city"],
+.checkoutRoot input[name="postcode"] {
+  font-weight: 600 !important;
+}
+
+
+
+
+
+
+
+.columnTitle {
+  position: relative;
+  z-index: 999999 !important;
+  background: rgba(255, 0, 0, 0.15); /* visible debug */
+}
+
